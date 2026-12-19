@@ -1,0 +1,84 @@
+import {
+  CREATOR_VIDEOS_FALLBACK,
+  type CreatorVideoItem,
+} from "@/data/portfolio";
+
+interface YouTubePlaylistResponse {
+  items?: Array<{
+    snippet?: {
+      title?: string;
+      resourceId?: { videoId?: string };
+    };
+  }>;
+}
+
+export interface CreatorFeedPayload {
+  items: CreatorVideoItem[];
+  isLiveApi: boolean;
+}
+
+function resolveUploadsPlaylistId(channelId: string): string {
+  if (channelId.startsWith("UC") && channelId.length > 4) {
+    return `UU${channelId.slice(2)}`;
+  }
+  return channelId;
+}
+
+export async function getCreatorVideos(): Promise<CreatorFeedPayload> {
+  const apiKey = process.env.YOUTUBE_API_KEY?.trim();
+  const channelId = process.env.YOUTUBE_CHANNEL_ID?.trim();
+
+  if (!apiKey || !channelId) {
+    return {
+      items: CREATOR_VIDEOS_FALLBACK,
+      isLiveApi: false,
+    };
+  }
+
+  try {
+    const uploadsId = resolveUploadsPlaylistId(channelId);
+    const endpoint = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
+    endpoint.searchParams.set("part", "snippet");
+    endpoint.searchParams.set("playlistId", uploadsId);
+    endpoint.searchParams.set("maxResults", "6");
+    endpoint.searchParams.set("key", apiKey);
+
+    const response = await fetch(endpoint.toString(), {
+      next: { revalidate: 3600 },
+    });
+
+    if (!response.ok) {
+      throw new Error(`YouTube API responded with ${response.status}`);
+    }
+
+    const data = (await response.json()) as YouTubePlaylistResponse;
+    const rawItems = data.items ?? [];
+
+    const mapped: CreatorVideoItem[] = rawItems
+      .map((entry): CreatorVideoItem | null => {
+        const videoId = entry.snippet?.resourceId?.videoId;
+        const title = entry.snippet?.title;
+        if (!videoId || !title) return null;
+
+        return {
+          id: videoId,
+          youtubeId: videoId,
+          title,
+          thumbnail: `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+          externalUrl: `https://youtu.be/${videoId}`,
+          channel: "Basava Career Edu",
+        };
+      })
+      .filter((item): item is CreatorVideoItem => item !== null);
+
+    return {
+      items: mapped.length > 0 ? mapped : CREATOR_VIDEOS_FALLBACK,
+      isLiveApi: mapped.length > 0,
+    };
+  } catch {
+    return {
+      items: CREATOR_VIDEOS_FALLBACK,
+      isLiveApi: false,
+    };
+  }
+}

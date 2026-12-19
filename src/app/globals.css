@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-world="paper"] {
+  --surface: #f5f2eb;
+  --surface-elevated: #ebe6dc;
+  --surface-glass: rgba(245, 242, 235, 0.78);
+  --ink: #111110;
+  --ink-muted: #52504b;
+  --hairline: rgba(17, 17, 16, 0.14);
+  --hairline-strong: rgba(17, 17, 16, 0.28);
+  --accent: #d6361a;
+  --accent-soft: rgba(214, 54, 26, 0.1);
+  --accent-ink: #ffffff;
+  --slide-ink-bg: #111110;
+  --slide-ink-fg: #f5f2eb;
+  --slide-ink-muted: rgba(245, 242, 235, 0.76);
+  --slide-ink-hairline: rgba(245, 242, 235, 0.22);
+  --slide-accent-bg: #d6361a;
+  --slide-accent-fg: #ffffff;
+  --slide-accent-muted: rgba(255, 255, 255, 0.84);
+  --slide-accent-hairline: rgba(255, 255, 255, 0.28);
+  --grid-guide: rgba(214, 54, 26, 0.14);
+  --selection-bg: #111110;
+  --selection-fg: #f5f2eb;
+}
+
+[data-world="screen"] {
+  --surface: #09090b;
+  --surface-elevated: #121216;
+  --surface-glass: rgba(9, 9, 11, 0.82);
+  --ink: #f3f0e8;
+  --ink-muted: #a19e96;
+  --hairline: rgba(243, 240, 232, 0.14);
+  --hairline-strong: rgba(243, 240, 232, 0.3);
+  --accent: #ff5630;
+  --accent-soft: rgba(255, 86, 48, 0.14);
+  --accent-ink: #09090b;
+  --slide-ink-bg: #f3f0e8;
+  --slide-ink-fg: #09090b;
+  --slide-ink-muted: rgba(9, 9, 11, 0.72);
+  --slide-ink-hairline: rgba(9, 9, 11, 0.2);
+  --slide-accent-bg: #ff5630;
+  --slide-accent-fg: #09090b;
+  --slide-accent-muted: rgba(9, 9, 11, 0.78);
+  --slide-accent-hairline: rgba(9, 9, 11, 0.24);
+  --grid-guide: rgba(255, 86, 48, 0.18);
+  --selection-bg: #ff5630;
+  --selection-fg: #09090b;
+}
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  color-scheme: light dark;
+}
+
+html {
+  background-color: var(--surface);
+  color: var(--ink);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 620ms var(--ease-editorial),
+    color 460ms var(--ease-editorial);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+.font-display-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+  font-optical-sizing: auto;
+}
+
+.tabular-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback */
+.tactile-press {
+  transition:
+    transform 140ms var(--ease-snappy),
+    background-color 220ms var(--ease-snappy),
+    color 220ms var(--ease-snappy),
+    border-color 220ms var(--ease-snappy);
+}
+
+.tactile-press:active {
+  transform: scale(0.97);
+}
+
+/* Directional Color-Slide Box primitive */
+.slide-box {
+  position: relative;
+  overflow: hidden;
+  --box-fg: var(--ink);
+  --box-muted: var(--ink-muted);
+  --box-border: var(--hairline);
+  --box-accent: var(--accent);
+  --box-chip-bg: transparent;
+  color: var(--box-fg);
+  border-color: var(--box-border);
+  transition:
+    color 340ms var(--ease-editorial),
+    border-color 340ms var(--ease-editorial);
+}
+
+.slide-box-fill {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate3d(0, 102%, 0);
+  transition: transform 460ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.slide-box[data-tone="ink"] .slide-box-fill {
+  background-color: var(--slide-ink-bg);
+}
+
+.slide-box[data-tone="accent"] .slide-box-fill {
+  background-color: var(--slide-accent-bg);
+}
+
+.slide-box[data-dir="top"] .slide-box-fill {
+  transform: translate3d(0, -102%, 0);
+}
+
+.slide-box[data-dir="bottom"] .slide-box-fill {
+  transform: translate3d(0, 102%, 0);
+}
+
+.slide-box[data-dir="left"] .slide-box-fill {
+  transform: translate3d(-102%, 0, 0);
+}
+
+.slide-box[data-dir="right"] .slide-box-fill {
+  transform: translate3d(102%, 0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .slide-box[data-active="true"] .slide-box-fill {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .slide-box[data-tone="ink"][data-active="true"] {
+    --box-fg: var(--slide-ink-fg);
+    --box-muted: var(--slide-ink-muted);
+    --box-border: var(--slide-ink-hairline);
+    --box-accent: var(--accent);
+    --box-chip-bg: rgba(128, 128, 128, 0.14);
+  }
+
+  .slide-box[data-tone="accent"][data-active="true"] {
+    --box-fg: var(--slide-accent-fg);
+    --box-muted: var(--slide-accent-muted);
+    --box-border: var(--slide-accent-hairline);
+    --box-accent: var(--slide-accent-fg);
+    --box-chip-bg: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Smooth gentle scale/fade for YouTube player reveal */
+@keyframes playerReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.player-reveal {
+  animation: playerReveal 480ms var(--ease-editorial) both;
+}
+
+/* Subtle cinema modal settle */
+@keyframes modalSettle {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-settle {
+  animation: modalSettle 360ms var(--ease-editorial) both;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.grain-overlay {
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(128, 128, 128, 0.08) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 4px 4px;
+  opacity: 0.42;
+}
+
+.split-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .slide-box,
+  .slide-box-fill,
+  .tactile-press {
+    transition-duration: 120ms !important;
+  }
+
+  .player-reveal,
+  .modal-settle {
+    animation-duration: 140ms !important;
+  }
+
+  .slide-box-fill {
+    transform: none !important;
+    opacity: 0;
+    transition: opacity 150ms ease !important;
+  }
+
+  .slide-box[data-active="true"] .slide-box-fill {
+    opacity: 1;
+  }
+
+  .tactile-press:active {
+    transform: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
