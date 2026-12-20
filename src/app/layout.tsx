@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
@@ -16,6 +17,14 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -76,7 +85,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -84,13 +93,15 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
-          <IntroSplash />
-          <MinimalCursor />
-          <RouteProgressBar />
-          <ScrollProgressBar />
-          <SiteHeader brandFirstName={state.profile.firstName} />
-          <main className="flex-1">{children}</main>
-          <SiteFooter profile={state.profile} socials={state.socials} />
+          <SmoothScroll>
+            <IntroSplash />
+            <MinimalCursor />
+            <RouteProgressBar />
+            <ScrollProgressBar />
+            <SiteHeader brandFirstName={state.profile.firstName} />
+            <main className="flex-1">{children}</main>
+            <SiteFooter profile={state.profile} socials={state.socials} />
+          </SmoothScroll>
         </ThemeProvider>
       </body>
     </html>

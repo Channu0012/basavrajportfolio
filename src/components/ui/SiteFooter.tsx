@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, RotateCcw } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SocialIcon } from "@/components/ui/BrandIcons";
 import type { DynamicProfile, DynamicSocialItem } from "@/lib/store";
@@ -21,6 +23,11 @@ export function SiteFooter({
   profile: DynamicProfile;
   socials: DynamicSocialItem[];
 }) {
+  const replayIntro = () => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+    window.dispatchEvent(new Event("bc:replay-intro"));
+  };
+
   return (
     <footer
       className="no-print border-t mt-20"
@@ -65,7 +72,7 @@ export function SiteFooter({
             <ul className="space-y-2 text-sm">
               {FOOTER_PAGES.map((p) => (
                 <li key={p.href}>
-                  <Link href={p.href} className="transition-colors hover:underline" style={{ color: "var(--fg-muted)" }}>
+                  <Link href={p.href} className="link-sweep transition-colors" style={{ color: "var(--fg-muted)" }}>
                     {p.label}
                   </Link>
                 </li>
@@ -84,7 +91,7 @@ export function SiteFooter({
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-tactile flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium"
+                  className="btn-tactile flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-xs font-medium"
                   style={{
                     borderColor: "var(--border)",
                     backgroundColor: "var(--surface)",
@@ -108,7 +115,18 @@ export function SiteFooter({
 
         <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs" style={{ color: "var(--fg-subtle)" }}>
           <span>© {new Date().getFullYear()} {profile.fullName}. All rights reserved.</span>
-          <span className="tabular-mono">Languages: {profile.languages.join(" · ")}</span>
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={replayIntro}
+              className="btn-tactile cursor-pointer inline-flex items-center gap-1.5 tabular-mono text-[11px] uppercase tracking-wider hover:underline"
+              style={{ color: "var(--fg-muted)" }}
+            >
+              <RotateCcw className="w-3 h-3" aria-hidden="true" />
+              <span>Replay intro</span>
+            </button>
+            <span className="tabular-mono">Languages: {profile.languages.join(" · ")}</span>
+          </div>
         </div>
       </div>
     </footer>
