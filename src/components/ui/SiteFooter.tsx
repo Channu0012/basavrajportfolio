@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { SocialIcon } from "@/components/ui/BrandIcons";
 import type { DynamicProfile, DynamicSocialItem } from "@/lib/store";
 
@@ -35,12 +36,7 @@ export function SiteFooter({
         >
           <div className="md:col-span-5 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white"
-                style={{ backgroundColor: "#2563EB" }}
-              >
-                BC
-              </span>
+              <BrandLogo size={30} />
               <span className="font-semibold tracking-tight">{profile.fullName}</span>
             </Link>
             <p className="text-sm max-w-sm leading-relaxed" style={{ color: "var(--fg-muted)" }}>

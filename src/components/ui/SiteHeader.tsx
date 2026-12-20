@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X, FileText, ArrowUpRight } from "lucide-react";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -89,15 +90,10 @@ export function SiteHeader({ brandFirstName }: { brandFirstName: string }) {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="btn-tactile flex items-center gap-2.5 group shrink-0">
-          <span
-            className="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-bold tracking-tight transition-colors duration-200"
-            style={{
-              backgroundColor: "var(--fg)",
-              color: "var(--surface)",
-            }}
-          >
-            BC
-          </span>
+          <BrandLogo
+            size={30}
+            className="transition-transform duration-200 group-hover:scale-105"
+          />
           <span className="text-sm font-bold tracking-tight">{brandFirstName}</span>
         </Link>
 

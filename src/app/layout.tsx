@@ -5,7 +5,9 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { RouteProgressBar } from "@/components/ui/RouteProgressBar";
 import { MinimalCursor } from "@/components/ui/MinimalCursor";
+import { IntroSplash } from "@/components/ui/IntroSplash";
 import { getPortfolioState } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -48,12 +50,18 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `
+const bootstrapScript = `
   try {
     var saved = localStorage.getItem('basavaraj-theme');
     document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+    var seen = sessionStorage.getItem('bc_intro_seen') === '1';
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (seen || reduced || window.location.pathname !== '/') {
+      document.documentElement.setAttribute('data-intro-done', '1');
+    }
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-intro-done', '1');
   }
 `;
 
@@ -72,11 +80,13 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
+          <IntroSplash />
           <MinimalCursor />
+          <RouteProgressBar />
           <ScrollProgressBar />
           <SiteHeader brandFirstName={state.profile.firstName} />
           <main className="flex-1">{children}</main>
