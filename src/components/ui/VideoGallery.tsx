@@ -105,7 +105,7 @@ export function VideoGallery({
                         setTheatreVideo(video);
                       }}
                       aria-label="Expand video"
-                      className="btn-tactile cursor-pointer rounded-full bg-black/75 border border-white/20 p-1.5 text-white backdrop-blur-md hover:bg-black"
+                      className="btn-tactile rounded-full bg-zinc-950/90 border border-white/25 p-1.5 text-white hover:bg-black"
                     >
                       <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -113,7 +113,7 @@ export function VideoGallery({
                       type="button"
                       onClick={() => setActiveId(null)}
                       aria-label="Close video"
-                      className="btn-tactile cursor-pointer rounded-full bg-black/75 border border-white/20 p-1.5 text-white backdrop-blur-md hover:bg-black"
+                      className="btn-tactile rounded-full bg-zinc-950/90 border border-white/25 p-1.5 text-white hover:bg-black"
                     >
                       <X className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -123,6 +123,7 @@ export function VideoGallery({
                 <button
                   type="button"
                   onClick={() => setActiveId(video.id)}
+                  data-cursor="PLAY"
                   aria-label={`Play ${video.title}`}
                   className="relative block h-full w-full cursor-pointer text-left"
                 >
@@ -137,7 +138,7 @@ export function VideoGallery({
                   <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/22" />
 
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="flex h-13 w-13 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur-md shadow-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:bg-[#EF4444] group-hover:border-[#EF4444]">
+                    <span className="flex h-13 w-13 items-center justify-center rounded-full border border-white/40 bg-zinc-950/85 text-white shadow-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:bg-[#DC2626] group-hover:border-[#DC2626]">
                       <Play className="w-5 h-5 fill-current ml-0.5" aria-hidden="true" />
                     </span>
                   </div>
@@ -155,7 +156,7 @@ export function VideoGallery({
           aria-modal="true"
           aria-label={theatreVideo.title}
           onClick={() => setTheatreVideo(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/88"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -165,7 +166,7 @@ export function VideoGallery({
               type="button"
               onClick={() => setTheatreVideo(null)}
               aria-label="Close theatre player"
-              className="btn-tactile cursor-pointer absolute top-3 right-3 z-20 rounded-full bg-black/75 border border-white/25 p-2 text-white backdrop-blur-md hover:bg-[#EF4444] hover:border-[#EF4444]"
+              className="btn-tactile absolute top-3 right-3 z-20 rounded-full bg-zinc-950/90 border border-white/25 p-2 text-white hover:bg-[#DC2626] hover:border-[#DC2626]"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>

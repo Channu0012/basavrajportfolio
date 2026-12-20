@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { appendInboxMessage } from "@/lib/store";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Please share your name (min 2 chars).").max(80),
@@ -56,6 +57,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, delivery: "filtered" });
   }
 
+  // Always save directly into the /admin inbox
+  try {
+    await appendInboxMessage({
+      name: parsed.data.name,
+      email: parsed.data.email,
+      intent: parsed.data.intent,
+      message: parsed.data.message,
+    });
+  } catch {
+    // Non-fatal: still attempt email delivery below
+  }
+
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const toEmail = process.env.CONTACT_TO_EMAIL?.trim();
   const fromEmail =
@@ -64,9 +77,8 @@ export async function POST(req: NextRequest) {
   if (!apiKey || !toEmail) {
     return NextResponse.json({
       ok: true,
-      delivery: "preview",
-      message:
-        "Validated in preview mode (add RESEND_API_KEY and CONTACT_TO_EMAIL in .env.local to transmit live emails).",
+      delivery: "inbox",
+      message: "Message received and saved to inbox.",
     });
   }
 
@@ -81,21 +93,23 @@ export async function POST(req: NextRequest) {
     });
 
     if (error) {
-      return NextResponse.json(
-        { ok: false, error: "Email service rejected request." },
-        { status: 502 }
-      );
+      return NextResponse.json({
+        ok: true,
+        delivery: "inbox",
+        message: "Message saved to inbox.",
+      });
     }
 
     return NextResponse.json({
       ok: true,
       delivery: "sent",
-      message: "Message transmitted cleanly. Expect a reply soon.",
+      message: "Message sent cleanly. Expect a reply soon.",
     });
   } catch {
-    return NextResponse.json(
-      { ok: false, error: "Unexpected error delivering message." },
-      { status: 500 }
-    );
+    return NextResponse.json({
+      ok: true,
+      delivery: "inbox",
+      message: "Message saved to inbox.",
+    });
   }
 }

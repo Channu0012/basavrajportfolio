@@ -29,7 +29,7 @@ export default function WorkPage() {
       <div className="space-y-6">
         {PROJECTS.map((project, idx) => (
           <Reveal key={project.slug} delay={idx * 70}>
-            <Link href={`/work/${project.slug}`} className="group block">
+            <Link href={`/work/${project.slug}`} data-cursor="VIEW" className="group block">
               <article className="pro-card pro-card-hover rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-7 space-y-4">
                   <div className="flex flex-wrap items-center gap-2.5">

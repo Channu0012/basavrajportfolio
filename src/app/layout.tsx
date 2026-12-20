@@ -5,6 +5,10 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
+import { MinimalCursor } from "@/components/ui/MinimalCursor";
+import { getPortfolioState } from "@/lib/store";
+
+export const dynamic = "force-dynamic";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -22,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://basavrajportfolio.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://basu-dev.vercel.app"
   ),
   title: {
     default: "Basavaraj Anil Chougale — Developer & YouTube Creator",
@@ -53,11 +57,13 @@ const themeInitScript = `
   }
 `;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const state = await getPortfolioState();
+
   return (
     <html
       lang="en"
@@ -70,10 +76,11 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
+          <MinimalCursor />
           <ScrollProgressBar />
-          <SiteHeader />
+          <SiteHeader brandFirstName={state.profile.firstName} />
           <main className="flex-1">{children}</main>
-          <SiteFooter />
+          <SiteFooter profile={state.profile} socials={state.socials} />
         </ThemeProvider>
       </body>
     </html>

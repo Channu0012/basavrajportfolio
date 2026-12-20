@@ -1,13 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import {
-  InstagramIcon,
-  LinkedInIcon,
-  YouTubeIcon,
-} from "@/components/ui/BrandIcons";
-import { PROFILE, SOCIAL_LINKS } from "@/data/portfolio";
+import { SocialIcon } from "@/components/ui/BrandIcons";
+import type { DynamicProfile, DynamicSocialItem } from "@/lib/store";
 
 const FOOTER_PAGES = [
   { label: "Home", href: "/" },
@@ -19,7 +13,13 @@ const FOOTER_PAGES = [
   { label: "Contact", href: "/contact" },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({
+  profile,
+  socials,
+}: {
+  profile: DynamicProfile;
+  socials: DynamicSocialItem[];
+}) {
   return (
     <footer
       className="no-print border-t mt-20"
@@ -29,7 +29,10 @@ export function SiteFooter() {
       }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b" style={{ borderColor: "var(--border)" }}>
+        <div
+          className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b"
+          style={{ borderColor: "var(--border)" }}
+        >
           <div className="md:col-span-5 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span
@@ -38,23 +41,23 @@ export function SiteFooter() {
               >
                 BC
               </span>
-              <span className="font-semibold tracking-tight">{PROFILE.fullName}</span>
+              <span className="font-semibold tracking-tight">{profile.fullName}</span>
             </Link>
             <p className="text-sm max-w-sm leading-relaxed" style={{ color: "var(--fg-muted)" }}>
-              Final-year BCA student, developer, and founder of Basava Career Edu &amp; Basava Tech.
+              {profile.headline}
             </p>
             <div className="flex flex-wrap items-center gap-4 text-xs" style={{ color: "var(--fg-subtle)" }}>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{PROFILE.shortLocation}</span>
+                <span>{profile.shortLocation}</span>
               </span>
               <a
-                href={`mailto:${PROFILE.email}`}
+                href={`mailto:${profile.email}`}
                 className="inline-flex items-center gap-1.5 hover:underline"
                 style={{ color: "var(--fg-muted)" }}
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{PROFILE.email}</span>
+                <span>{profile.email}</span>
               </a>
             </div>
           </div>
@@ -66,11 +69,7 @@ export function SiteFooter() {
             <ul className="space-y-2 text-sm">
               {FOOTER_PAGES.map((p) => (
                 <li key={p.href}>
-                  <Link
-                    href={p.href}
-                    className="transition-colors hover:underline"
-                    style={{ color: "var(--fg-muted)" }}
-                  >
+                  <Link href={p.href} className="transition-colors hover:underline" style={{ color: "var(--fg-muted)" }}>
                     {p.label}
                   </Link>
                 </li>
@@ -83,9 +82,9 @@ export function SiteFooter() {
               Connect
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {SOCIAL_LINKS.map((s) => (
+              {socials.map((s) => (
                 <a
-                  key={s.label}
+                  key={s.id}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -100,9 +99,7 @@ export function SiteFooter() {
                       className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
                       style={{ backgroundColor: s.bgTint, color: s.color }}
                     >
-                      {s.kind === "youtube" && <YouTubeIcon className="w-3.5 h-3.5" />}
-                      {s.kind === "instagram" && <InstagramIcon className="w-3.5 h-3.5" />}
-                      {s.kind === "linkedin" && <LinkedInIcon className="w-3.5 h-3.5" />}
+                      <SocialIcon kind={s.kind} className="w-3.5 h-3.5" />
                     </span>
                     <span className="truncate">{s.label}</span>
                   </span>
@@ -114,8 +111,8 @@ export function SiteFooter() {
         </div>
 
         <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs" style={{ color: "var(--fg-subtle)" }}>
-          <span>© {new Date().getFullYear()} {PROFILE.fullName}. All rights reserved.</span>
-          <span className="tabular-mono">Languages: {PROFILE.languages.join(" · ")}</span>
+          <span>© {new Date().getFullYear()} {profile.fullName}. All rights reserved.</span>
+          <span className="tabular-mono">Languages: {profile.languages.join(" · ")}</span>
         </div>
       </div>
     </footer>
