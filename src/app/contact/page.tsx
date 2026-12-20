@@ -1,0 +1,138 @@
+import type { Metadata } from "next";
+import {
+  ArrowUpRight,
+  Download,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
+import {
+  InstagramIcon,
+  LinkedInIcon,
+  YouTubeIcon,
+} from "@/components/ui/BrandIcons";
+import { PROFILE, SOCIAL_LINKS } from "@/data/portfolio";
+import { ContactForm } from "@/components/contact/ContactForm";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Reach out to Basavaraj Anil Chougale for entry-level software, data analytics, AI roles, or creator collaborations.",
+};
+
+export default function ContactPage() {
+  return (
+    <div className="page-enter mx-auto max-w-6xl px-4 sm:px-6 pt-12 md:pt-16 pb-8 space-y-12">
+      <header className="space-y-3 pb-8 border-b" style={{ borderColor: "var(--border)" }}>
+        <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+          Get in Touch
+        </p>
+        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
+          Contact
+        </h1>
+        <p className="text-base max-w-2xl" style={{ color: "var(--fg-muted)" }}>
+          Open for entry-level software development, data analytics, and AI opportunities—plus educational content collaborations.
+        </p>
+      </header>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-5 space-y-4">
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="pro-card pro-card-hover rounded-2xl p-5 flex items-center gap-4"
+          >
+            <span
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: "var(--accent-soft)", color: "var(--accent)" }}
+            >
+              <Mail className="w-5 h-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <div className="text-xs font-medium" style={{ color: "var(--fg-subtle)" }}>
+                Email
+              </div>
+              <div className="text-sm font-semibold truncate">{PROFILE.email}</div>
+            </div>
+          </a>
+
+          <a
+            href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+            className="pro-card pro-card-hover rounded-2xl p-5 flex items-center gap-4"
+          >
+            <span
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: "rgba(16, 185, 129, 0.1)", color: "#10B981" }}
+            >
+              <Phone className="w-5 h-5" aria-hidden="true" />
+            </span>
+            <div>
+              <div className="text-xs font-medium" style={{ color: "var(--fg-subtle)" }}>
+                Phone
+              </div>
+              <div className="text-sm font-semibold">{PROFILE.phone}</div>
+            </div>
+          </a>
+
+          <div className="pro-card rounded-2xl p-5 flex items-center gap-4">
+            <span
+              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: "rgba(217, 119, 6, 0.1)", color: "#D97706" }}
+            >
+              <MapPin className="w-5 h-5" aria-hidden="true" />
+            </span>
+            <div>
+              <div className="text-xs font-medium" style={{ color: "var(--fg-subtle)" }}>
+                Location
+              </div>
+              <div className="text-sm font-semibold">{PROFILE.location}</div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 pt-2">
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pro-card pro-card-hover rounded-xl px-4 py-3 flex items-center justify-between gap-3"
+              >
+                <span className="inline-flex items-center gap-3 min-w-0">
+                  <span
+                    className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: s.bgTint, color: s.color }}
+                  >
+                    {s.kind === "linkedin" && <LinkedInIcon className="w-4 h-4" />}
+                    {s.kind === "youtube" && <YouTubeIcon className="w-4 h-4" />}
+                    {s.kind === "instagram" && <InstagramIcon className="w-4 h-4" />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-semibold truncate">{s.label}</span>
+                    <span className="block text-[11px] truncate" style={{ color: "var(--fg-subtle)" }}>
+                      {s.handle}
+                    </span>
+                  </span>
+                </span>
+                <ArrowUpRight className="w-4 h-4 opacity-50 shrink-0" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+
+          <a
+            href={PROFILE.resumePdfPath}
+            download="Basavaraj-Anil-Chougale-Resume.pdf"
+            className="btn-tactile w-full inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold"
+            style={{ borderColor: "var(--border-strong)", backgroundColor: "var(--surface)" }}
+          >
+            <Download className="w-4 h-4" style={{ color: "var(--accent)" }} aria-hidden="true" />
+            <span>Download Resume PDF</span>
+          </a>
+        </div>
+
+        <div className="lg:col-span-7">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  );
+}

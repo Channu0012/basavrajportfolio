@@ -1,5 +1,5 @@
 import {
-  CREATOR_VIDEOS_FALLBACK,
+  CREATOR_VIDEOS_SEED,
   type CreatorVideoItem,
 } from "@/data/portfolio";
 
@@ -30,7 +30,7 @@ export async function getCreatorVideos(): Promise<CreatorFeedPayload> {
 
   if (!apiKey || !channelId) {
     return {
-      items: CREATOR_VIDEOS_FALLBACK,
+      items: CREATOR_VIDEOS_SEED,
       isLiveApi: false,
     };
   }
@@ -66,18 +66,25 @@ export async function getCreatorVideos(): Promise<CreatorFeedPayload> {
           title,
           thumbnail: `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
           externalUrl: `https://youtu.be/${videoId}`,
-          channel: "Basava Career Edu",
+          channelId: "basava-career-edu",
+          channelName: "Basava Career Edu",
         };
       })
       .filter((item): item is CreatorVideoItem => item !== null);
 
+    // Always retain Basava Tech video alongside live uploads
+    const merged = [
+      ...mapped,
+      ...CREATOR_VIDEOS_SEED.filter((v) => v.channelId === "basava-tech"),
+    ];
+
     return {
-      items: mapped.length > 0 ? mapped : CREATOR_VIDEOS_FALLBACK,
+      items: merged.length > 0 ? merged : CREATOR_VIDEOS_SEED,
       isLiveApi: mapped.length > 0,
     };
   } catch {
     return {
-      items: CREATOR_VIDEOS_FALLBACK,
+      items: CREATOR_VIDEOS_SEED,
       isLiveApi: false,
     };
   }

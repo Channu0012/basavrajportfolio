@@ -1,25 +1,15 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { WorldProvider } from "@/components/providers/WorldProvider";
-import { MotionProvider } from "@/components/providers/MotionProvider";
-import { HeroArtifactStage } from "@/components/three/HeroArtifactStage";
-import { FloatingNav } from "@/components/ui/FloatingNav";
-import { InspectorOverlay } from "@/components/ui/InspectorOverlay";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { SiteHeader } from "@/components/ui/SiteHeader";
+import { SiteFooter } from "@/components/ui/SiteFooter";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 
-const instrumentSerif = Instrument_Serif({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter-tight",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -32,27 +22,36 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://basavrajportfolio.vercel.app"
   ),
   title: {
-    default: "Basavaraj Anil Chougale — BCA Builder & Monetized Creator",
+    default: "Basavaraj Anil Chougale — Developer & YouTube Creator",
     template: "%s · Basavaraj Chougale",
   },
   description:
-    "Final-year BCA student (Java, Python, Front-End, Data Analytics & AI), IBM SkillsBuild Intern, and founder of monetized YouTube channel Basava Career Edu & @basava_storylines.",
+    "Final-year BCA student skilled in Java, Python, HTML/CSS, and Data Analytics with AI. IBM SkillsBuild Intern and founder of Basava Career Edu & Basava Tech.",
   openGraph: {
-    title: "Basavaraj Anil Chougale — BCA Builder & Monetized Creator",
+    title: "Basavaraj Anil Chougale — Developer & YouTube Creator",
     description:
-      "Software engineering, IBM Data Analytics with AI, 13 verified certifications, and monetized YouTube channel Basava Career Edu.",
+      "Software development, IBM Data Analytics with AI, 13 verified certifications, and two Kannada tech & education YouTube channels.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Basavaraj Anil Chougale — BCA Builder & Monetized Creator",
+    title: "Basavaraj Anil Chougale — Developer & YouTube Creator",
     description:
-      "Java, Python, Data Analytics & AI · Basava Career Edu (Monetized YouTube) · @basava_storylines",
+      "Java, Python, Data Analytics & AI · Basava Career Edu & Basava Tech.",
   },
 };
+
+const themeInitScript = `
+  try {
+    var saved = localStorage.getItem('basavaraj-theme');
+    document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+`;
 
 export default function RootLayout({
   children,
@@ -62,21 +61,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-world="paper"
-      className={`${instrumentSerif.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
+      data-theme="light"
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen antialiased">
-        <WorldProvider>
-          <MotionProvider>
-            <ScrollProgressBar />
-            <div className="grain-overlay fixed inset-0 z-0" aria-hidden="true" />
-            <HeroArtifactStage />
-            <FloatingNav />
-            <InspectorOverlay />
-            <main className="relative z-10">{children}</main>
-          </MotionProvider>
-        </WorldProvider>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen flex flex-col antialiased">
+        <ThemeProvider>
+          <ScrollProgressBar />
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   );

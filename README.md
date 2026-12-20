@@ -1,26 +1,26 @@
 # Basavaraj Anil Chougale — Portfolio
 
-Personal portfolio for **Basavaraj Anil Chougale** — Final-year BCA student (KLE's SSMS BCA College, Athani), IBM SkillsBuild Data Analytics with AI intern, and founder of the monetized YouTube channel **Basava Career Edu** (`@BasavaCareerEdu`).
+Clean multi-page portfolio for **Basavaraj Anil Chougale** — Final-year BCA student (KLE's SSMS BCA College, Athani), IBM SkillsBuild Data Analytics with AI intern, and founder of **Basava Career Edu** (monetized) and **Basava Tech**.
 
-## Highlights
+## Pages
 
-- **Paper ↔ Screen dual-world design** driven by scroll position and a single-pass custom GLSL morphing 3D artifact (React Three Fiber + Three.js).
-- **Directional color-slide box interactions** with synchronized foreground/background contrast transitions across KPIs, timeline, skills, projects, and certifications.
-- **Pure YouTube thumbnail gallery** for **Basava Career Edu** with gentle click-to-play inline embeds and theatre expansion.
-- **Circular dual-world portrait** blending seamlessly into both light Paper and dark Screen modes.
-- **Interactive case studies** (`/work/[slug]`):
-  - **IBM Data Analytics with AI** — live preprocessing explorer (mean imputation, IQR outlier capping, min-max normalization).
-  - **RedBus & Instagram UI** — draggable `clip-path` comparison with Desktop / Mobile 375px viewport toggle.
-  - **Python & ML Programs** — click-to-plot OLS linear regression sandbox (`R²` and MSE updated live).
-- **13-credential filterable vault** with 1-click copy for IBM Credential ID `IBMACBHDAI0144`.
-- **Interactive web CV** (`/resume`) plus downloadable original PDF resume.
+- **`/`** — Overview with portrait, verified metrics, selected projects, both YouTube channels, pure click-to-play video gallery, and featured certifications.
+- **`/about`** — Education timeline (SSLC 91.68%, PUC Science 77.83%, KLE's SSMS BCA), IBM SkillsBuild internship, categorized technical skills, languages, and achievements.
+- **`/work` & `/work/[slug]`** — Case studies with interactive browser demos:
+  - **IBM Data Analytics with AI** — missing-value imputation, IQR outlier capping, and normalization explorer.
+  - **RedBus & Instagram UI** — draggable comparison slider with Desktop / Mobile 375px toggle.
+  - **Python & ML Programs** — click-to-plot OLS linear regression sandbox (`R²` & MSE).
+- **`/creator`** — **Basava Career Edu** (`@BasavaCareerEdu`), **Basava Tech** (`@basavatech`), and **`@basava_storylines`** with channel filter tabs and pure 16:9 click-to-play thumbnails.
+- **`/credentials`** — Searchable, filterable vault of all 13 verified certifications and honors with 1-click copy for `IBMACBHDAI0144`.
+- **`/contact`** — Direct contact cards and rate-limited Zod-validated form.
+- **`/resume`** — Printable interactive CV and downloadable original PDF resume.
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router, TypeScript)
-- **Styling:** Tailwind CSS 4 + CSS custom property themes
-- **3D & Motion:** Three.js / React Three Fiber (custom GLSL shaders), GSAP (`ScrollTrigger`, `SplitText`), Lenis
-- **APIs & Validation:** YouTube Data API v3 (`playlistItems.list` with 1h ISR fallback), Resend + Zod + rate limiting
+- Next.js 16 (App Router, TypeScript)
+- Tailwind CSS 4 + Light/Dark design tokens (`Plus Jakarta Sans` + `JetBrains Mono`)
+- Lucide React + custom minimal brand SVG marks
+- Resend + Zod + rate limiting, YouTube Data API v3 (`1h` ISR fallback)
 
 ## Local Development
 
@@ -29,24 +29,7 @@ pnpm install
 pnpm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Optional Environment Variables
-
-Copy `.env.example` to `.env.local` for live API integrations:
-
-```env
-YOUTUBE_API_KEY=
-YOUTUBE_CHANNEL_ID=
-RESEND_API_KEY=
-CONTACT_TO_EMAIL=
-CONTACT_FROM_EMAIL=onboarding@resend.dev
-NEXT_PUBLIC_SITE_URL=https://your-domain.vercel.app
-```
-
-Without these keys, the portfolio renders all curated videos and validates contact submissions in preview mode cleanly.
-
-## Build & Verify
+## Verify
 
 ```bash
 pnpm run typecheck
@@ -56,6 +39,7 @@ pnpm run build
 
 ## Links
 
-- **YouTube:** [Basava Career Edu](https://www.youtube.com/@BasavaCareerEdu)
+- **YouTube (Monetized):** [Basava Career Edu](https://www.youtube.com/@BasavaCareerEdu)
+- **YouTube (Tech):** [Basava Tech](https://youtube.com/@basavatech)
 - **Instagram:** [@basava_storylines](https://www.instagram.com/basava_storylines/)
 - **LinkedIn:** [Basavaraj Chougale](https://www.linkedin.com/in/basavaraj-chougale-29969b326/)

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Basavaraj Chougale — Systems Builder & Visual Storyteller";
+export const alt = "Basavaraj Anil Chougale — Developer & YouTube Creator";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,8 +15,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: "#F5F2EB",
-          color: "#111110",
+          background: "#FAFAFB",
+          color: "#09090B",
           fontFamily: "sans-serif",
         }}
       >
@@ -25,35 +25,53 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderBottom: "1px solid rgba(17,17,16,0.16)",
-            paddingBottom: "20px",
-            fontSize: "20px",
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
           }}
         >
-          <span>BASAVARAJ CHOUGALE</span>
-          <span style={{ color: "#D6361A" }}>PAPER ↔ SCREEN</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+            <div
+              style={{
+                width: "44px",
+                height: "44px",
+                borderRadius: "10px",
+                background: "#2563EB",
+                color: "#FFFFFF",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: 700,
+                fontSize: "20px",
+              }}
+            >
+              BC
+            </div>
+            <span style={{ fontSize: "22px", fontWeight: 600 }}>
+              Basavaraj Anil Chougale
+            </span>
+          </div>
+          <span
+            style={{
+              fontSize: "18px",
+              color: "#2563EB",
+              fontWeight: 600,
+            }}
+          >
+            Portfolio · 2026
+          </span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "80px",
-              lineHeight: 0.96,
+              fontSize: "72px",
+              lineHeight: 1.02,
               letterSpacing: "-0.04em",
-              fontWeight: 600,
+              fontWeight: 800,
             }}
           >
-            BCA Student, Developer &amp; Creator.
+            Developer &amp; YouTube Creator.
           </div>
-          <div
-            style={{
-              fontSize: "26px",
-              color: "#52504B",
-            }}
-          >
-            Java · Python · IBM Data Analytics &amp; AI · Basava Career Edu
+          <div style={{ fontSize: "26px", color: "#52525B" }}>
+            Java · Python · IBM Data Analytics &amp; AI · Basava Career Edu · Basava Tech
           </div>
         </div>
 
@@ -61,14 +79,14 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(17,17,16,0.16)",
-            paddingTop: "20px",
+            borderTop: "1px solid #E4E4E7",
+            paddingTop: "22px",
             fontSize: "20px",
-            color: "#52504B",
+            color: "#71717A",
           }}
         >
-          <span>Two worlds, one standard.</span>
-          <span>Portfolio 2026</span>
+          <span>KLE&apos;s SSMS BCA College, Athani</span>
+          <span>Belagavi, Karnataka</span>
         </div>
       </div>
     ),

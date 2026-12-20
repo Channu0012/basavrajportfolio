@@ -1,29 +1,40 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useWorld } from "@/components/providers/WorldProvider";
 
 export function ScrollProgressBar() {
-  const { telemetryRef } = useWorld();
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let rafId = 0;
-    const tick = () => {
-      if (barRef.current) {
-        const p = Math.min(Math.max(telemetryRef.current.scrollProgress, 0), 1);
-        barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
-      }
-      rafId = requestAnimationFrame(tick);
+
+    const update = () => {
+      rafId = 0;
+      if (!barRef.current) return;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      barRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
     };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [telemetryRef]);
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
     <div
       aria-hidden="true"
-      className="no-print pointer-events-none fixed top-0 inset-x-0 z-50 h-[2px] bg-transparent"
+      className="no-print pointer-events-none fixed top-0 inset-x-0 z-50 h-[2px]"
     >
       <div
         ref={barRef}

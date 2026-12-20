@@ -4,96 +4,76 @@ import Link from "next/link";
 import { ArrowLeft, Download, Printer } from "lucide-react";
 import {
   ACHIEVEMENTS,
-  CAPABILITIES,
   CERTIFICATIONS,
-  CHAPTERS_TIMELINE,
+  EDUCATION_TIMELINE,
   PROFILE,
   PROJECTS,
+  SKILL_CATEGORIES,
   SOCIAL_LINKS,
 } from "@/data/portfolio";
 
 export default function ResumePage() {
   return (
-    <div className="pt-28 pb-20 px-4 md:px-10 mx-auto max-w-[940px]">
+    <div className="page-enter mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-16">
       <div className="no-print flex flex-wrap items-center justify-between gap-4 mb-8">
         <Link
           href="/"
-          className="tactile-press inline-flex items-center gap-2 rounded-full border px-4 py-2 tabular-mono text-xs uppercase tracking-wider"
-          style={{
-            borderColor: "var(--hairline-strong)",
-            backgroundColor: "var(--surface-glass)",
-          }}
+          className="btn-tactile inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold"
+          style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Back to Portfolio</span>
+          <span>Back home</span>
         </Link>
 
         <div className="flex flex-wrap gap-2.5">
           <a
             href={PROFILE.resumePdfPath}
             download="Basavaraj-Anil-Chougale-Resume.pdf"
-            className="tactile-press cursor-pointer inline-flex items-center gap-2 rounded-full border px-4 py-2.5 tabular-mono text-xs uppercase tracking-wider"
-            style={{
-              borderColor: "var(--hairline-strong)",
-              backgroundColor: "var(--surface-glass)",
-            }}
+            className="btn-tactile inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold"
+            style={{ borderColor: "var(--border-strong)", backgroundColor: "var(--surface)" }}
           >
-            <Download className="w-4 h-4" style={{ color: "var(--accent)" }} aria-hidden="true" />
+            <Download className="w-3.5 h-3.5" style={{ color: "var(--accent)" }} aria-hidden="true" />
             <span>Original PDF</span>
           </a>
-
           <button
             type="button"
             onClick={() => window.print()}
-            className="tactile-press cursor-pointer inline-flex items-center gap-2 rounded-full px-5 py-2.5 tabular-mono text-xs uppercase tracking-wider"
-            style={{
-              backgroundColor: "var(--accent)",
-              color: "var(--accent-ink)",
-            }}
+            className="btn-tactile btn-primary cursor-pointer inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
           >
-            <Printer className="w-4 h-4" aria-hidden="true" />
-            <span>Print Web CV</span>
+            <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Print CV</span>
           </button>
         </div>
       </div>
 
-      <section
-        className="rounded-2xl border p-8 md:p-12 space-y-8 backdrop-blur-md"
-        style={{
-          borderColor: "var(--hairline-strong)",
-          backgroundColor: "var(--surface)",
-        }}
-      >
-        <header
-          className="border-b pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
-          style={{ borderColor: "var(--hairline)" }}
-        >
-          <div className="flex items-center gap-5">
+      <section className="pro-card rounded-2xl p-8 md:p-12 space-y-8">
+        <header className="border-b pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5" style={{ borderColor: "var(--border)" }}>
+          <div className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={PROFILE.portraitPaper}
+              src={PROFILE.portrait}
               alt={PROFILE.fullName}
-              className="w-20 h-20 rounded-full object-cover border shrink-0"
-              style={{ borderColor: "var(--hairline-strong)" }}
+              className="w-16 h-16 rounded-full object-cover border shrink-0"
+              style={{ borderColor: "var(--border-strong)" }}
             />
             <div>
-              <h1 className="font-display-editorial text-3xl md:text-5xl">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
                 {PROFILE.fullName}
               </h1>
-              <p className="mt-1 text-sm md:text-base font-medium" style={{ color: "var(--accent)" }}>
-                {PROFILE.roleHeadline}
+              <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--accent)" }}>
+                {PROFILE.headline}
               </p>
-              <p className="mt-1 text-xs tabular-mono" style={{ color: "var(--ink-muted)" }}>
+              <p className="text-xs mt-1" style={{ color: "var(--fg-muted)" }}>
                 {PROFILE.location} · {PROFILE.phone} · {PROFILE.email}
               </p>
             </div>
           </div>
 
-          <div className="space-y-1 text-xs tabular-mono sm:text-right" style={{ color: "var(--ink-muted)" }}>
+          <div className="space-y-1 text-xs sm:text-right" style={{ color: "var(--fg-muted)" }}>
             {SOCIAL_LINKS.map((s) => (
               <div key={s.label}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline">
-                  {s.label} ({s.handle})
+                  {s.label}
                 </a>
               </div>
             ))}
@@ -101,27 +81,27 @@ export default function ResumePage() {
         </header>
 
         <section className="space-y-2">
-          <h2 className="tabular-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-            CAREER OBJECTIVE
+          <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+            Career Objective
           </h2>
-          <p className="text-sm leading-relaxed">
-            Final-year BCA student with a strong foundation in programming (Java, Python), front-end web development and data analytics, plus hands-on experience running a monetized YouTube channel (Basava Career Edu) as a content creator. Seeking an entry-level opportunity in software development, data analytics, or AI-driven roles.
+          <p className="text-sm leading-relaxed" style={{ color: "var(--fg-muted)" }}>
+            Final-year BCA student with a strong foundation in programming (Java, Python), front-end web development, and data analytics, plus hands-on experience running two Kannada YouTube channels (Basava Career Edu &amp; Basava Tech). Seeking an entry-level role in software development, data analytics, or AI.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="tabular-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-            EDUCATION &amp; EXPERIENCE
+          <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+            Education &amp; Experience
           </h2>
           <div className="space-y-2.5">
-            {CHAPTERS_TIMELINE.map((c) => (
-              <div key={c.id} className="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs border-b pb-2 last:border-b-0" style={{ borderColor: "var(--hairline)" }}>
+            {EDUCATION_TIMELINE.map((e) => (
+              <div key={e.id} className="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs border-b pb-2 last:border-b-0" style={{ borderColor: "var(--border)" }}>
                 <div>
-                  <span className="font-semibold">{c.title}</span> —{" "}
-                  <span style={{ color: "var(--ink-muted)" }}>{c.institution}</span>
+                  <span className="font-semibold">{e.degree}</span> —{" "}
+                  <span style={{ color: "var(--fg-muted)" }}>{e.institution}</span>
                 </div>
                 <span className="tabular-mono shrink-0" style={{ color: "var(--accent)" }}>
-                  {c.year} · {c.badge}
+                  {e.period} · {e.score}
                 </span>
               </div>
             ))}
@@ -129,15 +109,15 @@ export default function ResumePage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="tabular-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-            TECHNICAL SKILLS
+          <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+            Skills
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {CAPABILITIES.map((cap) => (
-              <div key={cap.id} className="rounded-xl border p-4" style={{ borderColor: "var(--hairline)" }}>
-                <div className="tabular-mono text-[11px] font-semibold">{cap.domain}</div>
-                <p className="text-xs mt-1.5" style={{ color: "var(--ink-muted)" }}>
-                  {cap.tools.join(" · ")}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            {SKILL_CATEGORIES.map((cat) => (
+              <div key={cat.id} className="rounded-xl border p-3.5" style={{ borderColor: "var(--border)" }}>
+                <div className="text-xs font-bold">{cat.title}</div>
+                <p className="text-xs mt-1" style={{ color: "var(--fg-muted)" }}>
+                  {cat.items.join(" · ")}
                 </p>
               </div>
             ))}
@@ -145,33 +125,31 @@ export default function ResumePage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="tabular-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-            PROJECTS &amp; INTERNSHIP
+          <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+            Projects &amp; Internship
           </h2>
-          <div className="space-y-3">
-            {PROJECTS.map((project) => (
-              <div key={project.slug} className="border-b pb-3 last:border-b-0" style={{ borderColor: "var(--hairline)" }}>
-                <div className="flex flex-wrap justify-between gap-2">
-                  <strong className="text-sm">{project.title}</strong>
-                  <span className="tabular-mono text-xs opacity-70">{project.stack.join(" · ")}</span>
+          <div className="space-y-2.5">
+            {PROJECTS.map((p) => (
+              <div key={p.slug} className="border-b pb-2.5 last:border-b-0" style={{ borderColor: "var(--border)" }}>
+                <div className="flex flex-wrap justify-between gap-2 text-xs">
+                  <strong className="text-sm">{p.title}</strong>
+                  <span className="tabular-mono" style={{ color: "var(--fg-subtle)" }}>{p.stack.join(" · ")}</span>
                 </div>
-                <p className="text-xs mt-1 leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-                  {project.summary}
-                </p>
+                <p className="text-xs mt-1" style={{ color: "var(--fg-muted)" }}>{p.summary}</p>
               </div>
             ))}
           </div>
         </section>
 
         <section className="space-y-3">
-          <h2 className="tabular-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-            CERTIFICATIONS (13)
+          <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+            Certifications (13)
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             {CERTIFICATIONS.map((c) => (
-              <li key={c.id} className="rounded-lg border px-3 py-2" style={{ borderColor: "var(--hairline)" }}>
-                <div className="font-medium">{c.title}</div>
-                <div className="opacity-70 mt-0.5">
+              <li key={c.id} className="rounded-lg border px-3 py-2" style={{ borderColor: "var(--border)" }}>
+                <div className="font-semibold">{c.title}</div>
+                <div className="mt-0.5" style={{ color: "var(--fg-subtle)" }}>
                   {c.issuer} ({c.date}){c.credentialId ? ` · ID: ${c.credentialId}` : ""}
                 </div>
               </li>
@@ -180,17 +158,17 @@ export default function ResumePage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="tabular-mono text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-            ACHIEVEMENTS &amp; LANGUAGES
+          <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+            Achievements &amp; Languages
           </h2>
-          <ul className="list-disc list-inside text-xs space-y-1" style={{ color: "var(--ink-muted)" }}>
+          <ul className="list-disc list-inside text-xs space-y-1" style={{ color: "var(--fg-muted)" }}>
             {ACHIEVEMENTS.map((a) => (
               <li key={a.title}>
-                <strong style={{ color: "var(--ink)" }}>{a.title}:</strong> {a.detail}
+                <strong style={{ color: "var(--fg)" }}>{a.title}:</strong> {a.detail}
               </li>
             ))}
             <li>
-              <strong style={{ color: "var(--ink)" }}>Languages:</strong> {PROFILE.languages.join(", ")}
+              <strong style={{ color: "var(--fg)" }}>Languages:</strong> {PROFILE.languages.join(", ")}
             </li>
           </ul>
         </section>
