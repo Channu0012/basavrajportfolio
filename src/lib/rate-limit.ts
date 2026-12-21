@@ -1,3 +1,5 @@
+import { getKvConfig, kvIncrWindow } from "@/lib/store";
+
 interface RateBucket {
   count: number;
   resetAt: number;
@@ -40,4 +42,28 @@ export function checkRateLimit(
     remaining: Math.max(limit - current.count, 0),
     retryAfterSec: 0,
   };
+}
+
+export async function checkRateLimitAsync(
+  key: string,
+  limit = 5,
+  windowMs = 15 * 60 * 1000
+): Promise<{ allowed: boolean; remaining: number; retryAfterSec: number }> {
+  if (getKvConfig()) {
+    try {
+      const windowSec = Math.max(Math.ceil(windowMs / 1000), 1);
+      const { count, ttlSec } = await kvIncrWindow(`rl:${key}`, windowSec);
+      if (count > limit) {
+        return { allowed: false, remaining: 0, retryAfterSec: ttlSec };
+      }
+      return {
+        allowed: true,
+        remaining: Math.max(limit - count, 0),
+        retryAfterSec: 0,
+      };
+    } catch {
+      // Fall back to process memory rather than blocking legitimate requests
+    }
+  }
+  return checkRateLimit(key, limit, windowMs);
 }

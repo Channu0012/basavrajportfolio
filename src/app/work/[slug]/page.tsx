@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Code2, CheckCircle2 } from "lucide-react";
-import { PROJECTS } from "@/data/portfolio";
+import { getPortfolioState } from "@/lib/store";
 import { CaseStudySandbox } from "@/components/work/CaseStudySandbox";
 
-export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -15,7 +13,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const { projects } = await getPortfolioState();
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
 
   return {
@@ -30,11 +29,12 @@ export default async function CaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const idx = PROJECTS.findIndex((p) => p.slug === slug);
+  const { projects } = await getPortfolioState();
+  const idx = projects.findIndex((p) => p.slug === slug);
   if (idx === -1) notFound();
 
-  const project = PROJECTS[idx];
-  const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
+  const project = projects[idx];
+  const nextProject = projects[(idx + 1) % projects.length];
 
   return (
     <article className="page-enter mx-auto max-w-5xl px-4 sm:px-6 pt-12 md:pt-16 pb-8 space-y-12">

@@ -100,7 +100,11 @@ export default async function RootLayout({
             <ScrollProgressBar />
             <SiteHeader brandFirstName={state.profile.firstName} />
             <main className="flex-1">{children}</main>
-            <SiteFooter profile={state.profile} socials={state.socials} />
+            <SiteFooter
+              profile={state.profile}
+              socials={state.socials}
+              certCount={state.certifications.length}
+            />
           </SmoothScroll>
         </ThemeProvider>
       </body>

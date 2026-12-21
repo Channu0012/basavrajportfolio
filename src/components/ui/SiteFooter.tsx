@@ -8,20 +8,21 @@ import type { DynamicProfile, DynamicSocialItem } from "@/lib/store";
 
 const FOOTER_PAGES = [
   { label: "Home", href: "/" },
-  { label: "About & Education", href: "/about" },
-  { label: "Projects", href: "/work" },
-  { label: "Creator Channels", href: "/creator" },
-  { label: "Credentials (13)", href: "/credentials" },
-  { label: "Resume / CV", href: "/resume" },
+  { label: "About", href: "/about" },
+  { label: "Work", href: "/work" },
+  { label: "Creator", href: "/creator" },
   { label: "Contact", href: "/contact" },
+  { label: "Resume / CV", href: "/resume" },
 ];
 
 export function SiteFooter({
   profile,
   socials,
+  certCount = 13,
 }: {
   profile: DynamicProfile;
   socials: DynamicSocialItem[];
+  certCount?: number;
 }) {
   const replayIntro = () => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -70,7 +71,19 @@ export function SiteFooter({
               Pages
             </h3>
             <ul className="space-y-2 text-sm">
-              {FOOTER_PAGES.map((p) => (
+              {FOOTER_PAGES.slice(0, 4).map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href} className="link-sweep transition-colors" style={{ color: "var(--fg-muted)" }}>
+                    {p.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/credentials" className="link-sweep transition-colors" style={{ color: "var(--fg-muted)" }}>
+                  Credentials ({certCount})
+                </Link>
+              </li>
+              {FOOTER_PAGES.slice(4).map((p) => (
                 <li key={p.href}>
                   <Link href={p.href} className="link-sweep transition-colors" style={{ color: "var(--fg-muted)" }}>
                     {p.label}

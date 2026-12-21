@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+import { getPortfolioState } from "@/lib/store";
 import { CredentialsVault } from "@/components/credentials/CredentialsVault";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Certifications & Achievements",
   description:
-    "All 13 verified certifications (IBM, Google Gemini, HP LIFE, Seminarroom, Cloud Enabled) and honors earned by Basavaraj Anil Chougale.",
+    "Verified certifications (IBM, Google Gemini, HP LIFE, Seminarroom, Cloud Enabled) and honors earned by Basavaraj Anil Chougale.",
 };
 
-export default function CredentialsPage() {
+export default async function CredentialsPage() {
+  const { certifications, achievements } = await getPortfolioState();
+
   return (
     <div className="page-enter mx-auto max-w-6xl px-4 sm:px-6 pt-12 md:pt-16 pb-8 space-y-10">
       <header className="space-y-3 pb-8 border-b" style={{ borderColor: "var(--border)" }}>
@@ -22,7 +27,7 @@ export default function CredentialsPage() {
         </p>
       </header>
 
-      <CredentialsVault />
+      <CredentialsVault certifications={certifications} achievements={achievements} />
     </div>
   );
 }

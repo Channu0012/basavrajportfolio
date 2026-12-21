@@ -2,17 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { Play, X, Maximize2 } from "lucide-react";
-import { CREATOR_CHANNELS, type CreatorVideoItem } from "@/data/portfolio";
+import { CREATOR_CHANNELS, type CreatorChannel, type CreatorVideoItem } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 interface VideoGalleryProps {
   videos: CreatorVideoItem[];
+  channels?: CreatorChannel[];
   showFilters?: boolean;
   columns?: 2 | 3;
 }
 
 export function VideoGallery({
   videos,
+  channels = CREATOR_CHANNELS,
   showFilters = false,
   columns = 3,
 }: VideoGalleryProps) {
@@ -42,7 +44,7 @@ export function VideoGallery({
         >
           {[
             { id: "all" as const, label: `All Videos (${videos.length})` },
-            ...CREATOR_CHANNELS.map((ch) => ({
+            ...channels.map((ch) => ({
               id: ch.id,
               label: `${ch.name} (${videos.filter((v) => v.channelId === ch.id).length})`,
             })),
@@ -60,8 +62,8 @@ export function VideoGallery({
                 }}
                 className="btn-tactile cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium"
                 style={{
-                  borderColor: active ? "#2563EB" : "var(--border)",
-                  backgroundColor: active ? "#2563EB" : "var(--surface)",
+                  borderColor: active ? "var(--accent)" : "var(--border)",
+                  backgroundColor: active ? "var(--accent)" : "var(--surface)",
                   color: active ? "#ffffff" : "var(--fg-muted)",
                 }}
               >

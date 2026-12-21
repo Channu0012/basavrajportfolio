@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PROJECTS } from "@/data/portfolio";
+import { getPortfolioState } from "@/lib/store";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Projects & Case Studies",
@@ -11,7 +13,9 @@ export const metadata: Metadata = {
     "Interactive case studies covering IBM Data Analytics with AI, RedBus & Instagram UI redesigns, and Python machine learning programs.",
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const { projects } = await getPortfolioState();
+
   return (
     <div className="page-enter mx-auto max-w-6xl px-4 sm:px-6 pt-12 md:pt-16 pb-8 space-y-12">
       <header className="space-y-3 pb-8 border-b" style={{ borderColor: "var(--border)" }}>
@@ -27,7 +31,7 @@ export default function WorkPage() {
       </header>
 
       <div className="space-y-6">
-        {PROJECTS.map((project, idx) => (
+        {projects.map((project, idx) => (
           <Reveal key={project.slug} delay={idx * 70}>
             <Link href={`/work/${project.slug}`} data-cursor="VIEW" className="group block">
               <article className="pro-card pro-card-hover rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

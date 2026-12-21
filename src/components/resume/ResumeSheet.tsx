@@ -3,23 +3,30 @@
 import Link from "next/link";
 import { ArrowLeft, Download, Printer } from "lucide-react";
 import {
-  ACHIEVEMENTS,
-  CERTIFICATIONS,
-  EDUCATION_TIMELINE,
   PROFILE,
-  PROJECTS,
+  type CertificationItem,
+  type EducationItem,
+  type ProjectCaseStudy,
   type SkillCategory,
 } from "@/data/portfolio";
-import type { DynamicProfile, DynamicSocialItem } from "@/lib/store";
+import type { AchievementItem, DynamicProfile, DynamicSocialItem } from "@/lib/store";
 
 export function ResumeSheet({
   profile,
   socials,
   skills,
+  education,
+  projects,
+  certifications,
+  achievements,
 }: {
   profile: DynamicProfile;
   socials: DynamicSocialItem[];
   skills: SkillCategory[];
+  education: EducationItem[];
+  projects: ProjectCaseStudy[];
+  certifications: CertificationItem[];
+  achievements: AchievementItem[];
 }) {
   return (
     <div className="page-enter mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-16">
@@ -102,7 +109,7 @@ export function ResumeSheet({
             Education &amp; Experience
           </h2>
           <div className="space-y-2.5">
-            {EDUCATION_TIMELINE.map((e) => (
+            {education.map((e) => (
               <div key={e.id} className="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs border-b pb-2 last:border-b-0" style={{ borderColor: "var(--border)" }}>
                 <div>
                   <span className="font-semibold">{e.degree}</span> —{" "}
@@ -137,7 +144,7 @@ export function ResumeSheet({
             Projects &amp; Internship
           </h2>
           <div className="space-y-2.5">
-            {PROJECTS.map((p) => (
+            {projects.map((p) => (
               <div key={p.slug} className="border-b pb-2.5 last:border-b-0" style={{ borderColor: "var(--border)" }}>
                 <div className="flex flex-wrap justify-between gap-2 text-xs">
                   <strong className="text-sm">{p.title}</strong>
@@ -151,10 +158,10 @@ export function ResumeSheet({
 
         <section className="space-y-3">
           <h2 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent)" }}>
-            Certifications (13)
+            Certifications ({certifications.length})
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            {CERTIFICATIONS.map((c) => (
+            {certifications.map((c) => (
               <li key={c.id} className="rounded-lg border px-3 py-2" style={{ borderColor: "var(--border)" }}>
                 <div className="font-semibold">{c.title}</div>
                 <div className="mt-0.5" style={{ color: "var(--fg-subtle)" }}>
@@ -170,8 +177,8 @@ export function ResumeSheet({
             Achievements &amp; Languages
           </h2>
           <ul className="list-disc list-inside text-xs space-y-1" style={{ color: "var(--fg-muted)" }}>
-            {ACHIEVEMENTS.map((a) => (
-              <li key={a.title}>
+            {achievements.map((a, idx) => (
+              <li key={`${a.title}-${idx}`}>
                 <strong style={{ color: "var(--fg)" }}>{a.title}:</strong> {a.detail}
               </li>
             ))}

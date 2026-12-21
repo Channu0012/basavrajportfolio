@@ -103,6 +103,9 @@ body {
   .has-custom-cursor input[type="email"],
   .has-custom-cursor input[type="password"],
   .has-custom-cursor input[type="search"],
+  .has-custom-cursor input[type="url"],
+  .has-custom-cursor input[type="tel"],
+  .has-custom-cursor input[type="number"],
   .has-custom-cursor textarea {
     cursor: text !important;
   }
@@ -407,9 +410,9 @@ html[data-intro-done="1"] .intro-splash[data-leaving="false"] {
 .bc-loader-words {
   position: relative;
   height: 1.18em;
-  min-width: 9ch;
+  min-width: 11ch;
   text-align: center;
-  font-size: clamp(2.4rem, 6.2vw, 4.75rem);
+  font-size: clamp(2.3rem, 6.2vw, 4.75rem);
   font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.12;

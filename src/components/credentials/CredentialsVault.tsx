@@ -2,25 +2,32 @@
 
 import { useMemo, useState } from "react";
 import { Award, Check, Copy, Search, Sparkles } from "lucide-react";
-import { ACHIEVEMENTS, CERTIFICATIONS, type CertificationItem } from "@/data/portfolio";
+import type { CertificationItem } from "@/data/portfolio";
+import type { AchievementItem } from "@/lib/store";
 
 type FilterKey = "all" | CertificationItem["category"];
 
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "All (13)" },
-  { key: "ai-data", label: "AI & Data" },
-  { key: "dev-ui", label: "Development & UI" },
-  { key: "workshops", label: "Workshops" },
-];
-
-export function CredentialsVault() {
+export function CredentialsVault({
+  certifications,
+  achievements,
+}: {
+  certifications: CertificationItem[];
+  achievements: AchievementItem[];
+}) {
   const [filter, setFilter] = useState<FilterKey>("all");
   const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const filters: { key: FilterKey; label: string }[] = [
+    { key: "all", label: `All (${certifications.length})` },
+    { key: "ai-data", label: "AI & Data" },
+    { key: "dev-ui", label: "Development & UI" },
+    { key: "workshops", label: "Workshops" },
+  ];
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CERTIFICATIONS.filter((c) => {
+    return certifications.filter((c) => {
       const matchCat = filter === "all" || c.category === filter;
       const matchQ =
         !q ||
@@ -29,7 +36,7 @@ export function CredentialsVault() {
         (c.credentialId?.toLowerCase().includes(q) ?? false);
       return matchCat && matchQ;
     });
-  }, [filter, query]);
+  }, [certifications, filter, query]);
 
   const copyId = async (id: string) => {
     try {
@@ -45,8 +52,8 @@ export function CredentialsVault() {
     <div className="space-y-12">
       {/* Achievements Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {ACHIEVEMENTS.map((ach) => (
-          <div key={ach.title} className="pro-card pro-card-hover rounded-2xl p-6 space-y-2.5">
+        {achievements.map((ach, idx) => (
+          <div key={`${ach.title}-${idx}`} className="pro-card pro-card-hover rounded-2xl p-6 space-y-2.5">
             <div className="flex items-center gap-2.5">
               <span
                 className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
@@ -69,7 +76,7 @@ export function CredentialsVault() {
       {/* Filter + Search Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div role="tablist" aria-label="Filter certifications" className="flex flex-wrap gap-2">
-          {FILTERS.map((f) => {
+          {filters.map((f) => {
             const active = filter === f.key;
             return (
               <button
@@ -80,8 +87,8 @@ export function CredentialsVault() {
                 onClick={() => setFilter(f.key)}
                 className="btn-tactile cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold"
                 style={{
-                  borderColor: active ? "#2563EB" : "var(--border)",
-                  backgroundColor: active ? "#2563EB" : "var(--surface)",
+                  borderColor: active ? "var(--accent)" : "var(--border)",
+                  backgroundColor: active ? "var(--accent)" : "var(--surface)",
                   color: active ? "#ffffff" : "var(--fg-muted)",
                 }}
               >

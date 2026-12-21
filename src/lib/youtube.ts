@@ -24,13 +24,17 @@ function resolveUploadsPlaylistId(channelId: string): string {
   return channelId;
 }
 
-export async function getCreatorVideos(): Promise<CreatorFeedPayload> {
+export async function getCreatorVideos(
+  dbVideos?: CreatorVideoItem[]
+): Promise<CreatorFeedPayload> {
+  const baseVideos =
+    Array.isArray(dbVideos) && dbVideos.length > 0 ? dbVideos : CREATOR_VIDEOS_SEED;
   const apiKey = process.env.YOUTUBE_API_KEY?.trim();
   const channelId = process.env.YOUTUBE_CHANNEL_ID?.trim();
 
   if (!apiKey || !channelId) {
     return {
-      items: CREATOR_VIDEOS_SEED,
+      items: baseVideos,
       isLiveApi: false,
     };
   }
@@ -72,19 +76,18 @@ export async function getCreatorVideos(): Promise<CreatorFeedPayload> {
       })
       .filter((item): item is CreatorVideoItem => item !== null);
 
-    // Always retain Basava Tech video alongside live uploads
-    const merged = [
-      ...mapped,
-      ...CREATOR_VIDEOS_SEED.filter((v) => v.channelId === "basava-tech"),
-    ];
+    // Deduplicate while keeping live uploads first and retaining curated/other-channel videos
+    const seen = new Set(mapped.map((v) => v.youtubeId));
+    const extras = baseVideos.filter((v) => !seen.has(v.youtubeId));
+    const merged = [...mapped, ...extras];
 
     return {
-      items: merged.length > 0 ? merged : CREATOR_VIDEOS_SEED,
+      items: merged.length > 0 ? merged : baseVideos,
       isLiveApi: mapped.length > 0,
     };
   } catch {
     return {
-      items: CREATOR_VIDEOS_SEED,
+      items: baseVideos,
       isLiveApi: false,
     };
   }

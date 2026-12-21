@@ -71,7 +71,7 @@ export function MinimalCursor() {
       const target = e.target as HTMLElement | null;
       isTextField = Boolean(
         target?.closest(
-          "input[type='text'], input[type='email'], input[type='password'], input[type='search'], textarea, [contenteditable='true']"
+          "input[type='text'], input[type='email'], input[type='password'], input[type='search'], input[type='url'], input[type='tel'], input[type='number'], input[type='color'], textarea, [contenteditable='true']"
         )
       );
 

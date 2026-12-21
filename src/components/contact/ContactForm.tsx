@@ -52,7 +52,7 @@ export function ContactForm() {
       }
 
       setStatus("success");
-      setFeedback("Message sent. I will get back to you soon.");
+      setFeedback(data.message || "Message sent. I will get back to you soon.");
       setName("");
       setEmail("");
       setMessage("");
@@ -90,8 +90,8 @@ export function ContactForm() {
                 onClick={() => setIntent(item.value)}
                 className="btn-tactile cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium"
                 style={{
-                  borderColor: active ? "#2563EB" : "var(--border-strong)",
-                  backgroundColor: active ? "#2563EB" : "var(--surface)",
+                  borderColor: active ? "var(--accent)" : "var(--border-strong)",
+                  backgroundColor: active ? "var(--accent)" : "var(--surface)",
                   color: active ? "#ffffff" : "var(--fg-muted)",
                 }}
               >

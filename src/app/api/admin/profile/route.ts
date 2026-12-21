@@ -36,32 +36,49 @@ const profileSchema = z.object({
 
 export async function PATCH(req: NextRequest) {
   if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   let body: unknown;
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid JSON." }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Invalid JSON." },
+      { status: 400, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   const parsed = profileSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { ok: false, error: parsed.error.issues[0]?.message || "Invalid profile data." },
-      { status: 400 }
+      { status: 400, headers: { "Cache-Control": "no-store" } }
     );
   }
 
-  const state = await getPortfolioState();
-  const next = { ...state, profile: parsed.data };
-  await savePortfolioState(next);
+  try {
+    const state = await getPortfolioState();
+    const next = { ...state, profile: parsed.data };
+    await savePortfolioState(next);
 
-  revalidatePath("/");
-  revalidatePath("/about");
-  revalidatePath("/contact");
-  revalidatePath("/resume");
+    revalidatePath("/");
+    revalidatePath("/about");
+    revalidatePath("/contact");
+    revalidatePath("/resume");
 
-  return NextResponse.json({ ok: true, profile: next.profile });
+    return NextResponse.json(
+      { ok: true, profile: next.profile },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch (err) {
+    console.error("[admin/profile] save failed:", err);
+    return NextResponse.json(
+      { ok: false, error: "Database save failed. Check KV connection." },
+      { status: 500, headers: { "Cache-Control": "no-store" } }
+    );
+  }
 }

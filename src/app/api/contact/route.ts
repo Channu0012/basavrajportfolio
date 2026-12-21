@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimitAsync } from "@/lib/rate-limit";
 import { appendInboxMessage } from "@/lib/store";
 
 const contactSchema = z.object({
@@ -20,14 +20,14 @@ export async function POST(req: NextRequest) {
   const forwarded = req.headers.get("x-forwarded-for");
   const clientIp = forwarded?.split(",")[0]?.trim() || "local-client";
 
-  const rate = checkRateLimit(`contact:${clientIp}`, 5, 15 * 60 * 1000);
+  const rate = await checkRateLimitAsync(`contact:${clientIp}`, 5, 15 * 60 * 1000);
   if (!rate.allowed) {
     return NextResponse.json(
       {
         ok: false,
         error: `Too many requests. Try again in ${rate.retryAfterSec}s.`,
       },
-      { status: 429 }
+      { status: 429, headers: { "Cache-Control": "no-store" } }
     );
   }
 
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid JSON payload." },
-      { status: 400 }
+      { status: 400, headers: { "Cache-Control": "no-store" } }
     );
   }
 
@@ -49,15 +49,18 @@ export async function POST(req: NextRequest) {
         ok: false,
         error: firstIssue?.message || "Please check all form fields.",
       },
-      { status: 400 }
+      { status: 400, headers: { "Cache-Control": "no-store" } }
     );
   }
 
   if (parsed.data.companyWebsite.length > 0) {
-    return NextResponse.json({ ok: true, delivery: "filtered" });
+    return NextResponse.json(
+      { ok: true, delivery: "filtered" },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   }
 
-  // Always save directly into the /admin inbox
+  let savedToInbox = false;
   try {
     await appendInboxMessage({
       name: parsed.data.name,
@@ -65,8 +68,9 @@ export async function POST(req: NextRequest) {
       intent: parsed.data.intent,
       message: parsed.data.message,
     });
-  } catch {
-    // Non-fatal: still attempt email delivery below
+    savedToInbox = true;
+  } catch (err) {
+    console.error("[api/contact] inbox save failed:", err);
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
@@ -74,42 +78,41 @@ export async function POST(req: NextRequest) {
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL?.trim() || "onboarding@resend.dev";
 
-  if (!apiKey || !toEmail) {
-    return NextResponse.json({
-      ok: true,
-      delivery: "inbox",
-      message: "Message received and saved to inbox.",
-    });
-  }
-
-  try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from: fromEmail,
-      to: [toEmail],
-      replyTo: parsed.data.email,
-      subject: `[Portfolio · ${parsed.data.intent.toUpperCase()}] Message from ${parsed.data.name}`,
-      text: `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nTrack: ${parsed.data.intent}\n\n${parsed.data.message}`,
-    });
-
-    if (error) {
-      return NextResponse.json({
-        ok: true,
-        delivery: "inbox",
-        message: "Message saved to inbox.",
+  let emailed = false;
+  if (apiKey && toEmail) {
+    try {
+      const resend = new Resend(apiKey);
+      const { error } = await resend.emails.send({
+        from: fromEmail,
+        to: [toEmail],
+        replyTo: parsed.data.email,
+        subject: `[Portfolio · ${parsed.data.intent.toUpperCase()}] Message from ${parsed.data.name}`,
+        text: `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nTrack: ${parsed.data.intent}\n\n${parsed.data.message}`,
       });
+      emailed = !error;
+    } catch (err) {
+      console.error("[api/contact] resend delivery failed:", err);
     }
-
-    return NextResponse.json({
-      ok: true,
-      delivery: "sent",
-      message: "Message sent cleanly. Expect a reply soon.",
-    });
-  } catch {
-    return NextResponse.json({
-      ok: true,
-      delivery: "inbox",
-      message: "Message saved to inbox.",
-    });
   }
+
+  if (!savedToInbox && !emailed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Could not deliver your message right now. Please email directly.",
+      },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
+  return NextResponse.json(
+    {
+      ok: true,
+      delivery: emailed ? "sent" : "inbox",
+      message: emailed
+        ? "Message sent cleanly. Expect a reply soon."
+        : "Message received and saved to inbox.",
+    },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }

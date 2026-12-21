@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, BadgeCheck } from "lucide-react";
-import { CREATOR_CHANNELS } from "@/data/portfolio";
 import { getPortfolioState } from "@/lib/store";
 import { InstagramIcon, YouTubeIcon } from "@/components/ui/BrandIcons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CreatorPage() {
-  const { videos, socials } = await getPortfolioState();
+  const { channels, videos, socials } = await getPortfolioState();
   const instagram = socials.find((s) => s.kind === "instagram");
 
   return (
@@ -34,7 +33,7 @@ export default async function CreatorPage() {
       </header>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {CREATOR_CHANNELS.map((ch, idx) => (
+        {channels.map((ch, idx) => (
           <Reveal key={ch.id} delay={idx * 70}>
             <SpotlightCard glowColor={ch.accentTint} className="rounded-2xl p-6 h-full">
               <article className="flex flex-col justify-between gap-5 h-full">
@@ -100,7 +99,7 @@ export default async function CreatorPage() {
             Click any thumbnail to watch smoothly right here.
           </p>
         </div>
-        <VideoGallery videos={videos} showFilters columns={3} />
+        <VideoGallery videos={videos} channels={channels} showFilters columns={3} />
       </section>
 
       {instagram && (

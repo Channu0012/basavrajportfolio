@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 };
 
 export default async function ResumePage() {
-  const { profile, socials, skills } = await getPortfolioState();
-  return <ResumeSheet profile={profile} socials={socials} skills={skills} />;
+  const state = await getPortfolioState();
+  return (
+    <ResumeSheet
+      profile={state.profile}
+      socials={state.socials}
+      skills={state.skills}
+      education={state.education}
+      projects={state.projects}
+      certifications={state.certifications}
+      achievements={state.achievements}
+    />
+  );
 }

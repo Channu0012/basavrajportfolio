@@ -17,14 +17,7 @@ import {
   MapPin,
   TrendingUp,
 } from "lucide-react";
-import {
-  CERTIFICATIONS,
-  CREATOR_CHANNELS,
-  EDUCATION_TIMELINE,
-  PROFILE,
-  PROJECTS,
-  VERIFIED_STATS,
-} from "@/data/portfolio";
+import { PROFILE, type StatMetric } from "@/data/portfolio";
 import type { PortfolioState } from "@/lib/store";
 import { SocialIcon, YouTubeIcon } from "@/components/ui/BrandIcons";
 import { MagneticWrap } from "@/components/ui/MagneticWrap";
@@ -70,7 +63,7 @@ const TICKER_ITEMS = [
   "BASAVA TECH",
 ];
 
-function StatIcon({ iconKey }: { iconKey: (typeof VERIFIED_STATS)[number]["iconKey"] }) {
+function StatIcon({ iconKey }: { iconKey: StatMetric["iconKey"] }) {
   if (iconKey === "graduation") return <GraduationCap className="w-4 h-4" aria-hidden="true" />;
   if (iconKey === "award") return <Award className="w-4 h-4" aria-hidden="true" />;
   if (iconKey === "code") return <Code2 className="w-4 h-4" aria-hidden="true" />;
@@ -87,8 +80,8 @@ export function HomeExperience({ state }: { state: PortfolioState }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const featuredVideos = state.videos.slice(0, 3);
-  const flagshipCerts = CERTIFICATIONS.filter((c) => c.featured).slice(0, 6);
-  const activeProject = PROJECTS[activeProjectIdx] ?? PROJECTS[0];
+  const flagshipCerts = state.certifications.filter((c) => c.featured).slice(0, 6);
+  const activeProject = state.projects[activeProjectIdx] ?? state.projects[0];
 
   // Live IST clock
   useEffect(() => {
@@ -553,7 +546,7 @@ export function HomeExperience({ state }: { state: PortfolioState }) {
           className="stagger-group grid grid-cols-2 lg:grid-cols-4 border-y divide-y lg:divide-y-0 lg:divide-x"
           style={{ borderColor: "var(--border-strong)" }}
         >
-          {VERIFIED_STATS.map((stat, idx) => (
+          {state.stats.map((stat, idx) => (
             <div
               key={stat.label}
               className="stagger-item py-8 sm:py-10 px-4 sm:px-6 flex flex-col justify-between gap-6 odd:border-r lg:odd:border-r-0"
@@ -608,7 +601,7 @@ export function HomeExperience({ state }: { state: PortfolioState }) {
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Index List */}
             <div className="lg:col-span-7 divide-y border-b" style={{ borderColor: "var(--border)" }}>
-              {PROJECTS.map((project, idx) => {
+              {state.projects.map((project, idx) => {
                 const isActive = idx === activeProjectIdx;
                 return (
                   <Link
@@ -731,7 +724,7 @@ export function HomeExperience({ state }: { state: PortfolioState }) {
           </div>
 
           <div className="stagger-item grid grid-cols-1 md:grid-cols-2 gap-4">
-            {CREATOR_CHANNELS.map((ch) => (
+            {state.channels.map((ch) => (
               <a
                 key={ch.id}
                 href={ch.href}
@@ -772,7 +765,7 @@ export function HomeExperience({ state }: { state: PortfolioState }) {
           </div>
 
           <div className="stagger-item">
-            <VideoGallery videos={featuredVideos} columns={3} />
+            <VideoGallery videos={featuredVideos} channels={state.channels} columns={3} />
           </div>
         </div>
       </section>
@@ -789,7 +782,7 @@ export function HomeExperience({ state }: { state: PortfolioState }) {
               <span className="font-editorial italic font-normal">fundamentals.</span>
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: "var(--fg-muted)" }}>
-              Skills and education updated cleanly alongside 13 verified certifications.
+              Skills and education updated cleanly alongside {state.certifications.length} verified certifications.
             </p>
             <Link
               href="/about"
@@ -838,7 +831,7 @@ export function HomeExperience({ state }: { state: PortfolioState }) {
                 Education Highlights
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {EDUCATION_TIMELINE.filter((e) => e.kind === "education").map((edu) => (
+                {state.education.filter((e) => e.kind === "education").map((edu) => (
                   <div
                     key={edu.id}
                     className="rounded-lg border p-4 space-y-1.5"
@@ -871,7 +864,7 @@ export function HomeExperience({ state }: { state: PortfolioState }) {
             </h2>
           </div>
           <Link href="/credentials" className="link-sweep inline-flex items-center gap-1.5 text-sm font-semibold">
-            <span>All 13 credentials</span>
+            <span>All {state.certifications.length} credentials</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>

@@ -79,8 +79,8 @@ function DataAnalyticsSandbox() {
             onClick={ctrl.toggle}
             className="btn-tactile cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold"
             style={{
-              borderColor: ctrl.active ? "#2563EB" : "var(--border-strong)",
-              backgroundColor: ctrl.active ? "#2563EB" : "var(--surface)",
+              borderColor: ctrl.active ? "var(--accent)" : "var(--border-strong)",
+              backgroundColor: ctrl.active ? "var(--accent)" : "var(--surface)",
               color: ctrl.active ? "#ffffff" : "var(--fg-muted)",
             }}
           >
@@ -157,8 +157,8 @@ function UiShowcaseSandbox() {
               onClick={() => setViewMode(mode)}
               className="btn-tactile cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize"
               style={{
-                borderColor: viewMode === mode ? "#2563EB" : "var(--border-strong)",
-                backgroundColor: viewMode === mode ? "#2563EB" : "var(--surface)",
+                borderColor: viewMode === mode ? "var(--accent)" : "var(--border-strong)",
+                backgroundColor: viewMode === mode ? "var(--accent)" : "var(--surface)",
                 color: viewMode === mode ? "#ffffff" : "var(--fg-muted)",
               }}
             >
@@ -257,7 +257,7 @@ function UiShowcaseSandbox() {
         max={95}
         value={split}
         onChange={(e) => setSplit(Number(e.target.value))}
-        className="w-full accent-[#2563EB] cursor-pointer"
+        className="w-full accent-[var(--accent)] cursor-pointer"
       />
     </div>
   );

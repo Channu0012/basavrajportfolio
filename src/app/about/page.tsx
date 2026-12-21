@@ -13,7 +13,7 @@ import {
   Video,
   Wrench,
 } from "lucide-react";
-import { ACHIEVEMENTS, EDUCATION_TIMELINE, type SkillCategory } from "@/data/portfolio";
+import { type SkillCategory } from "@/data/portfolio";
 import { getPortfolioState } from "@/lib/store";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -36,7 +36,7 @@ function SkillIcon({ iconKey }: { iconKey: SkillCategory["iconKey"] }) {
 }
 
 export default async function AboutPage() {
-  const { profile, skills } = await getPortfolioState();
+  const { profile, skills, education, achievements, certifications } = await getPortfolioState();
 
   return (
     <div className="page-enter mx-auto max-w-6xl px-4 sm:px-6 pt-12 md:pt-16 pb-8 space-y-16 md:space-y-20">
@@ -83,7 +83,7 @@ export default async function AboutPage() {
         </div>
 
         <div className="space-y-4">
-          {EDUCATION_TIMELINE.map((item, idx) => (
+          {education.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 60}>
               <SpotlightCard glowColor={item.bgTint} className="rounded-2xl p-6">
                 <div className="flex flex-col md:flex-row gap-5 md:items-start">
@@ -172,7 +172,7 @@ export default async function AboutPage() {
       <section className="space-y-6">
         <h2 className="text-2xl font-bold tracking-tight">Key Achievements</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {ACHIEVEMENTS.map((ach, idx) => (
+          {achievements.map((ach, idx) => (
             <Reveal key={ach.title} delay={idx * 60}>
               <SpotlightCard glowColor={ach.bgTint} className="rounded-2xl p-5 h-full space-y-1.5">
                 <span
@@ -197,7 +197,7 @@ export default async function AboutPage() {
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Link>
         <Link href="/credentials" className="btn-tactile inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold" style={{ borderColor: "var(--border-strong)", backgroundColor: "var(--surface)" }}>
-          <span>View 13 Certificates</span>
+          <span>View {certifications.length} Certificates</span>
         </Link>
       </div>
     </div>

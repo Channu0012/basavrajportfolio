@@ -25,6 +25,20 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       touchMultiplier: 1.2,
     });
 
+    const syncIntroLock = () => {
+      if (document.documentElement.getAttribute("data-intro-done") !== "1") {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+    const onIntroComplete = () => lenis.start();
+    const onIntroReplay = () => lenis.stop();
+
+    syncIntroLock();
+    window.addEventListener("bc:intro-complete", onIntroComplete);
+    window.addEventListener("bc:replay-intro", onIntroReplay);
+
     const onLenisScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onLenisScroll);
 
@@ -36,6 +50,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      window.removeEventListener("bc:intro-complete", onIntroComplete);
+      window.removeEventListener("bc:replay-intro", onIntroReplay);
       gsap.ticker.remove(tickerFn);
       lenis.off("scroll", onLenisScroll);
       lenis.destroy();

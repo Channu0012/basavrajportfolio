@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { getPortfolioState, getStorageBackend } from "@/lib/store";
+import { getKvConfig, getPortfolioState, getStorageBackend, pingKv } from "@/lib/store";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 
@@ -19,5 +19,15 @@ export default async function AdminPage() {
 
   const state = await getPortfolioState();
   const backend = getStorageBackend();
-  return <AdminDashboard initialState={state} backend={backend} />;
+  const ping = getKvConfig() ? await pingKv() : { ok: false, latencyMs: null };
+  const dbConnected = backend === "upstash-kv" ? ping.ok : backend === "local-file";
+
+  return (
+    <AdminDashboard
+      initialState={state}
+      backend={backend}
+      initialDbConnected={dbConnected}
+      initialDbPingMs={ping.latencyMs}
+    />
+  );
 }

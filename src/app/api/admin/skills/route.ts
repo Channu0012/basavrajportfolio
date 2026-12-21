@@ -19,34 +19,51 @@ const payloadSchema = z.object({
 
 export async function PUT(req: NextRequest) {
   if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   let body: unknown;
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid JSON." }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Invalid JSON." },
+      { status: 400, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   const parsed = payloadSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { ok: false, error: parsed.error.issues[0]?.message || "Invalid skills data." },
-      { status: 400 }
+      { status: 400, headers: { "Cache-Control": "no-store" } }
     );
   }
 
-  const state = await getPortfolioState();
-  const skills = parsed.data.skills.map((cat) => ({
-    ...cat,
-    bgTint: hexToTint(cat.color),
-  }));
+  try {
+    const state = await getPortfolioState();
+    const skills = parsed.data.skills.map((cat) => ({
+      ...cat,
+      bgTint: hexToTint(cat.color),
+    }));
 
-  await savePortfolioState({ ...state, skills });
-  revalidatePath("/");
-  revalidatePath("/about");
-  revalidatePath("/resume");
+    await savePortfolioState({ ...state, skills });
+    revalidatePath("/");
+    revalidatePath("/about");
+    revalidatePath("/resume");
 
-  return NextResponse.json({ ok: true, skills });
+    return NextResponse.json(
+      { ok: true, skills },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch (err) {
+    console.error("[admin/skills] save failed:", err);
+    return NextResponse.json(
+      { ok: false, error: "Database save failed. Check KV connection." },
+      { status: 500, headers: { "Cache-Control": "no-store" } }
+    );
+  }
 }
