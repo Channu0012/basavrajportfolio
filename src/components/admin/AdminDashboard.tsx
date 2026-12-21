@@ -222,7 +222,7 @@ export function AdminDashboard({
         showToast("err", data.error || "Could not save profile.");
       } else {
         if (data.profile) setProfile(data.profile);
-        showToast("ok", "Profile & photo updated live.");
+        showToast("ok", "Saved — live on your website now.");
         router.refresh();
       }
     } catch {
@@ -258,7 +258,7 @@ export function AdminDashboard({
         showToast("err", data.error || "Could not save social buttons.");
       } else {
         if (data.socials) setSocials(data.socials);
-        showToast("ok", "Social buttons published live.");
+        showToast("ok", "Saved — live on your website now.");
         router.refresh();
       }
     } catch {
@@ -315,7 +315,7 @@ export function AdminDashboard({
         showToast("err", data.error || "Could not save skills.");
       } else {
         if (data.skills) setSkills(data.skills);
-        showToast("ok", "Skills updated live.");
+        showToast("ok", "Saved — live on your website now.");
         router.refresh();
       }
     } catch {
@@ -369,7 +369,7 @@ export function AdminDashboard({
         showToast("err", data.error || "Could not save videos.");
       } else {
         if (data.videos) setVideos(data.videos);
-        showToast("ok", "YouTube video gallery updated.");
+        showToast("ok", "Saved — live on your website now.");
         router.refresh();
       }
     } catch {
@@ -476,8 +476,8 @@ export function AdminDashboard({
               <span>
                 {backend === "upstash-kv"
                   ? dbConnected
-                    ? `Upstash Redis${dbPingMs !== null ? ` · ${dbPingMs}ms` : ""}`
-                    : "Upstash KV Offline"
+                    ? `Live Database${dbPingMs !== null ? ` · ${dbPingMs}ms` : ""}`
+                    : "Database Offline"
                   : backend === "local-file"
                   ? "Local Persistent"
                   : "Memory Mode"}
@@ -485,11 +485,21 @@ export function AdminDashboard({
             </span>
           </div>
           <p className="text-sm mt-1" style={{ color: "var(--fg-muted)" }}>
-            Update your live portrait, bio, social buttons, skills, channels, videos, metrics, certs, projects &amp; inbox.
+            Every change you save updates your live website immediately.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-tactile inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold"
+            style={{ borderColor: "var(--border-strong)", backgroundColor: "var(--surface)" }}
+          >
+            <span>View Live Site</span>
+            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
           <button
             type="button"
             disabled={refreshing}

@@ -83,7 +83,7 @@ export function ContentEditors({
           achievements: data.achievements,
           projects: data.projects,
         });
-        showToast("ok", `${label} saved to database.`);
+        showToast("ok", `${label} saved — live on your website now.`);
         router.refresh();
       }
     } catch {
